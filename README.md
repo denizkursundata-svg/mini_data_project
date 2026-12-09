@@ -12,6 +12,7 @@ Ce projet utilise des donnees d'exemple definies dans le code. Il ne s'agit pas 
 - Pandas
 - SQLite (bibliotheque standard Python)
 - SQL
+- unittest (tests de la bibliotheque standard)
 
 ## Structure
 
@@ -20,26 +21,28 @@ mini_data_project/
 ├── analyse.sql
 ├── script.py
 ├── requirements.txt
+├── tests/
+│   └── test_pipeline.py
 └── README.md
 ```
 
 ## Installation
 
-Creer et activer un environnement virtuel, puis installer les dependances :
-
 ```bash
 python -m venv .venv
-# Windows
-.venv\Scripts\activate
-# macOS / Linux
-source .venv/bin/activate
+```
 
+Windows: `.venv\Scripts\activate`
+
+macOS / Linux: `source .venv/bin/activate`
+
+Puis :
+
+```bash
 python -m pip install -r requirements.txt
 ```
 
 ## Execution
-
-Depuis le dossier du projet :
 
 ```bash
 python script.py
@@ -47,8 +50,18 @@ python script.py
 
 Le script cree cinq ventes d'exemple, les charge dans SQLite en memoire, execute `analyse.sql` et affiche le nombre de ventes, le panier moyen et le chiffre d'affaires par categorie.
 
+## Tests
+
+Depuis la racine du depot :
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+Les tests verifient les colonnes du jeu de donnees et l'execution de la requete SQL.
+
 ## Limites connues
 
 - Les donnees sont codees en dur dans `script.py`.
 - La base est en memoire et disparait a la fin du programme.
-- Le projet est un exercice pedagogique, sans orchestration ni tests automatises pour le moment.
+- Le projet est un exercice pedagogique, sans orchestration ni source de donnees externe.
